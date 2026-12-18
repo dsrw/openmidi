@@ -19,231 +19,522 @@ cc:
     type: variable
     min: 0
     max: 127
+    label: EXP 1
+    role: expression
+    slot: 1
+    kind: range
   - name: Emulate Exp 2 Pedal
     value: 2
     description: ''
     type: variable
     min: 0
     max: 127
+    label: EXP 2
+    role: expression
+    slot: 2
+    kind: range
   - name: Emulate Exp 3 Pedal
     value: 3
     description: ''
     type: variable
     min: 0
     max: 127
+    label: EXP 3
+    role: expression
+    slot: 3
+    kind: range
   - name: Emulates FS1
     value: 49
     description: ''
     type: variable
     min: 0
     max: 127
+    label: FS1
+    role: footswitch
+    slot: FS1
+    kind: trigger
+    any_value: true
   - name: Emulates FS2
     value: 50
     description: ''
     type: variable
     min: 0
     max: 127
+    label: FS2
+    role: footswitch
+    slot: FS2
+    kind: trigger
+    any_value: true
   - name: Emulates FS3
     value: 51
     description: ''
     type: variable
     min: 0
     max: 127
+    label: FS3
+    role: footswitch
+    slot: FS3
+    kind: trigger
+    any_value: true
   - name: Emulates FS4
     value: 52
     description: ''
     type: variable
     min: 0
     max: 127
+    label: FS4
+    role: footswitch
+    slot: FS4
+    kind: trigger
+    any_value: true
   - name: Emulates FS5
     value: 53
     description: ''
     type: variable
     min: 0
     max: 127
+    label: FS5
+    role: footswitch
+    slot: FS5
+    kind: trigger
+    any_value: true
   - name: Emulates FS7
     value: 54
     description: ''
     type: variable
     min: 0
     max: 127
+    label: FS7
+    role: footswitch
+    slot: FS7
+    kind: trigger
+    any_value: true
   - name: Emulates FS8
     value: 55
     description: ''
     type: variable
     min: 0
     max: 127
+    label: FS8
+    role: footswitch
+    slot: FS8
+    kind: trigger
+    any_value: true
   - name: Emulates FS9
     value: 56
     description: ''
     type: variable
     min: 0
     max: 127
+    label: FS9
+    role: footswitch
+    slot: FS9
+    kind: trigger
+    any_value: true
   - name: Emulates FS10
     value: 57
     description: ''
     type: variable
     min: 0
     max: 127
+    label: FS10
+    role: footswitch
+    slot: FS10
+    kind: trigger
+    any_value: true
   - name: Emulates FS11
     value: 58
     description: ''
     type: variable
     min: 0
     max: 127
+    label: FS11
+    role: footswitch
+    slot: FS11
+    kind: trigger
+    any_value: true
   - name: Emulates EXP Toe Switch
     value: 59
     description: ''
     type: variable
     min: 0
     max: 127
+    label: Toe
+    role: footswitch
+    slot: EXP toe
+    kind: trigger
+    any_value: true
   - name: 1 Switch Looper Overdub
     value: 60
     description: ''
     type: variable
     min: 0
     max: 63
+    label: Overdub
+    role: looper_overdub
+    kind: trigger
+    send: 0
   - name: 1 Switch Looper Record
     value: 60
     description: ''
     type: variable
     min: 64
     max: 127
+    label: Record
+    role: looper_record
+    kind: trigger
+    send: 127
   - name: 1 Switch Looper Stop
     value: 61
     description: ''
     type: variable
     min: 0
     max: 63
+    label: Stop
+    role: looper_stop
+    kind: trigger
+    send: 0
   - name: 1 Switch Looper Play
     value: 61
     description: ''
     type: variable
     min: 64
     max: 127
+    label: Play
+    role: looper_play
+    kind: trigger
+    send: 127
   - name: 1 Switch Looper Play Once
     value: 62
     description: ''
     type: variable
     min: 64
     max: 127
+    label: Once
+    role: looper_once
+    kind: trigger
+    send: 127
   - name: 1 Switch Looper Undo/Redo
     value: 63
     description: ''
     type: variable
     min: 64
     max: 127
+    label: Undo
+    role: looper_undo
+    kind: trigger
+    send: 127
   - name: 1 Switch Looper Forward
     value: 65
     description: ''
     type: variable
     min: 0
     max: 63
+    part_of: Looper Reverse
   - name: 1 Switch Looper Reverse
     value: 65
     description: ''
     type: variable
     min: 64
     max: 127
+    part_of: Looper Reverse
   - name: 1 Switch Looper Full Speed
     value: 66
     description: ''
     type: variable
     min: 0
     max: 63
+    part_of: Looper Half Speed
   - name: 1 Switch Looper Half Speed
     value: 66
     description: ''
     type: variable
     min: 64
     max: 127
+    part_of: Looper Half Speed
   - name: Looper Block On
     value: 67
     description: ''
     type: variable
     min: 0
     max: 63
+    part_of: Looper Block
+    source: openmidi_contrib
+    confidence: low
+    note: The manual has 0-63 as off and 64-127 as on; this entry and the next have the names swapped.
   - name: Looper Block Off
     value: 67
     description: ''
     type: variable
     min: 64
     max: 127
+    part_of: Looper Block
+    source: openmidi_contrib
+    confidence: low
+    note: The manual has 0-63 as off and 64-127 as on; this entry and the one before have the names swapped.
   - name: Tap Tempo
     value: 64
     description: ''
     type: variable
     min: 64
     max: 127
+    label: Tap
+    role: tap_tempo
+    kind: trigger
+    send: 127
   - name: Tuner Screen On/Off
     value: 68
     description: ''
     type: variable
     min: 0
     max: 127
+    label: Tuner
+    role: tuner
+    kind: trigger
+    any_value: true
   - name: Snapshot 1
     value: 69
     description: ''
     type: variable
     min: 0
     max: 0
+    part_of: Snapshot
   - name: Snapshot 2
     value: 69
     description: ''
     type: variable
     min: 1
     max: 1
+    part_of: Snapshot
   - name: Snapshot 3
     value: 69
     description: ''
     type: variable
     min: 2
     max: 2
+    part_of: Snapshot
   - name: Snapshot 4
     value: 69
     description: ''
     type: variable
     min: 3
     max: 3
+    part_of: Snapshot
   - name: Snapshot 5
     value: 69
     description: ''
     type: variable
     min: 4
     max: 4
+    part_of: Snapshot
   - name: Snapshot 6
     value: 69
     description: ''
     type: variable
     min: 5
     max: 5
+    part_of: Snapshot
   - name: Snapshot 7
     value: 69
     description: ''
     type: variable
     min: 6
     max: 6
+    part_of: Snapshot
   - name: Snapshot 8
     value: 69
     description: ''
     type: variable
     min: 7
     max: 7
+    part_of: Snapshot
   - name: 'Engage the MODE switch'
     value: 71
     description: ''
     type: variable
     min: 0
     max: 0
+    label: Mode
+    role: footswitch
+    slot: MODE
+    kind: trigger
+    send: 0
+    note: The manual takes any value 0-127.
   - name: Increment Preset
     value: 72
     description: ''
     type: variable
     min: 64
     max: 127
+    label: Preset +
+    role: preset_up
+    kind: trigger
+    send: 127
   - name: Decrement Preset
     value: 72
     description: ''
     type: variable
     min: 0
     max: 63
+    label: Preset -
+    role: preset_down
+    kind: trigger
+    send: 0
+  # Entries added from the 3.80 manual's reserved-CC table (pp. 77-78).
+  - name: Looper Reverse
+    value: 65
+    description: '0-63 plays the loop forward, 64-127 in reverse.'
+    type: group
+    min: 0
+    max: 127
+    label: Reverse
+    role: looper_reverse
+    kind: toggle
+    off_value: 0
+    on_value: 127
+    on_from: 64
+  - name: Looper Half Speed
+    value: 66
+    description: '0-63 plays the loop at full speed, 64-127 at half speed.'
+    type: group
+    min: 0
+    max: 127
+    label: Half
+    role: looper_half_speed
+    kind: toggle
+    off_value: 0
+    on_value: 127
+    on_from: 64
+  - name: Looper Block
+    value: 67
+    description: '0-63 turns the Looper block off, 64-127 on; also enters or leaves the looper footswitch mode.'
+    type: group
+    min: 0
+    max: 127
+    label: Looper
+    role: block_toggle
+    slot: looper
+    kind: toggle
+    off_value: 0
+    on_value: 127
+    on_from: 64
+  - name: Snapshot
+    value: 69
+    description: '0-7 load snapshots 1-8, 8 the next snapshot, 9 the previous one.'
+    type: group
+    min: 0
+    max: 9
+    label: Snapshot
+    role: scene_select
+    kind: choice
+    choices:
+      - {value: 0, name: Snapshot 1, label: Snap 1, slot: 1}
+      - {value: 1, name: Snapshot 2, label: Snap 2, slot: 2}
+      - {value: 2, name: Snapshot 3, label: Snap 3, slot: 3}
+      - {value: 3, name: Snapshot 4, label: Snap 4, slot: 4}
+      - {value: 4, name: Snapshot 5, label: Snap 5, slot: 5}
+      - {value: 5, name: Snapshot 6, label: Snap 6, slot: 6}
+      - {value: 6, name: Snapshot 7, label: Snap 7, slot: 7}
+      - {value: 7, name: Snapshot 8, label: Snap 8, slot: 8}
+      - {value: 8, name: Next snapshot, label: Snap +, role: scene_up}
+      - {value: 9, name: Previous snapshot, label: Snap -, role: scene_down}
+  - name: Bank MSB
+    value: 0
+    description: 'Bank select MSB, 0-7.'
+    type: variable
+    min: 0
+    max: 7
+    kind: range
+    note: The manual lists it without saying more; the setlist is chosen with CC 32.
+  - name: Setlist Select
+    value: 32
+    description: 'Bank select LSB: chooses the setlist, taken with the next program change.'
+    type: group
+    min: 0
+    max: 7
+    label: Setlist
+    role: setlist_select
+    kind: choice
+    choices:
+      - {value: 0, name: Factory 1}
+      - {value: 1, name: Factory 2}
+      - {value: 2, name: User 1}
+      - {value: 3, name: User 2}
+      - {value: 4, name: User 3}
+      - {value: 5, name: User 4}
+      - {value: 6, name: User 5}
+      - {value: 7, name: Templates}
+  - {name: Knob 1, value: 75, description: 'Parameter knob 1, a global control.', type: variable, min: 0, max: 127, role: parameter, slot: 1, kind: range}
+  - {name: Knob 2, value: 76, description: 'Parameter knob 2, a global control.', type: variable, min: 0, max: 127, role: parameter, slot: 2, kind: range}
+  - {name: Knob 3, value: 77, description: 'Parameter knob 3, a global control.', type: variable, min: 0, max: 127, role: parameter, slot: 3, kind: range}
+  - {name: Knob 4, value: 78, description: 'Parameter knob 4, a global control.', type: variable, min: 0, max: 127, role: parameter, slot: 4, kind: range}
+  - {name: Knob 5, value: 79, description: 'Parameter knob 5, a global control.', type: variable, min: 0, max: 127, role: parameter, slot: 5, kind: range}
+  - {name: Knob 6, value: 80, description: 'Parameter knob 6, a global control.', type: variable, min: 0, max: 127, role: parameter, slot: 6, kind: range}
+  - name: Page
+    value: 81
+    description: '0-63 presses Page Left, 64-127 Page Right.'
+    type: group
+    min: 0
+    max: 127
+    kind: choice
+    choices:
+      - {from: 0, to: 63, name: Page left, label: Page <, role: page_prev}
+      - {from: 64, to: 127, name: Page right, label: Page >, role: page_next}
+
+# What follows is new: an optional superset of OpenMIDI's fields (README-proposal.md).
+device_type: guitar_processor
+firmware: '3.80'
+midi_inputs:
+  - {name: MIDI IN, type: 5pin}
+  - {name: USB, type: usb_device}
+midi_outputs:
+  - {name: MIDI OUT/THRU, type: 5pin}
+  - {name: USB, type: usb_device}
+channel:
+  settable: true
+  note: Global Settings > MIDI/Tempo > MIDI Base Channel, for both MIDI and USB.
+
+programs:
+  count: 128
+  first_pc: 0
+  numbering: {banks: 32, per_bank: 4, label: '{bank:02}{slot:A}'}
+  bank_select: {cc: 32, meaning: setlist}
+  note: Program changes pick a preset in the current setlist; 02B is PC 5. MIDI PC Receive must be on.
+
+sends:
+  - message: program_change
+    when: preset_change
+    setting: Global Settings > MIDI/Tempo > MIDI PC Send
+    ports: [din, usb]
+    note: Set to MIDI, USB, MIDI+USB or Off.
+  - message: {cc: 69}
+    when: scene_change
+    setting: Global Settings > MIDI/Tempo > Snapshot CC Send
+    default: false
+    note: Values 0-9, as received.
+  - message: clock
+    when: always
+    setting: Global Settings > MIDI/Tempo > Send MIDI Clock
+    ports: [din, usb]
+    note: Set to MIDI, USB, both or Off; at the tap tempo.
+
+quirks:
+  - A CC 69 received while a preset loads is held until the load ends, so a program change then CC 69 opens the preset on another snapshot.
+  - Blocks and their parameters have no fixed CCs; they're learned in Controller Assign, which refuses the CCs this file lists (they're reserved).
+  - The reserved-CC table's CC 128, Talent Boost, is a joke; there's no CC 128.
+  - text: Command Center can send any MIDI from a preset, snapshot or footswitch; what it sends is the user's.
+
+sources:
+  - id: manual
+    kind: official
+    title: Helix 3.80 Owner's Manual, MIDI (pp. 77-78) and Global Settings > MIDI/Tempo (p. 70)
+    url: "https://line6.com/data/6/0a00051afda2673ccc1cc8e68/application/pdf/Helix%203.80%20Owner's%20Manual%20-%20English%20.pdf"
+    version: 90-20-0358 rev G, for firmware 3.80
+    read: '2026-12-18'
+  - id: openmidi_contrib
+    kind: community
+    title: This file as contributed to OpenMIDI, before these fields
+    url: https://github.com/Morningstar-Engineering/openmidi/blob/7f5899229718c1affda761c85d84ddb709d24beb/data/brands/line6/helixfloor.yaml
+    note: Its entries agree with the manual but for the Looper Block pair, marked.
+
+generated: {by: agent, reviewed: false}

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmidi.com/schema/protocol.schema.json",
+  "title": "OpenMIDI protocol file",
+  "description": "A protocol several devices speak (data/protocols/<id>.yaml), mostly SysEx: its messages as templates with named fields. Devices reference it by id and pass its params (a model byte). One a single device speaks can be written inline in that device's protocols.",
+  "type": "object",
+  "required": ["protocol", "title", "messages"],
+  "additionalProperties": false,
+  "properties": {
+    "protocol": {"type": "string", "pattern": "^[a-z0-9_]+$", "description": "Its id: the file's name without .yaml."},
+    "title": {"type": "string"},
+    "description": {"type": "string"},
+    "firmware": {"type": "string", "description": "The firmware the protocol needs, as the source states it."},
+    "sources": {"type": "array", "minItems": 1, "items": {"$ref": "device.schema.json#/$defs/source"}},
+    "params": {
+      "description": "What a device using it passes: name to its meaning.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["description"],
+        "additionalProperties": false,
+        "properties": {
+          "description": {"type": "string"},
+          "bytes": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "checksum": {
+      "type": "object",
+      "required": ["field", "method"],
+      "additionalProperties": false,
+      "properties": {
+        "field": {"type": "string", "description": "The template field holding it."},
+        "method": {"enum": ["xor", "sum", "roland"]},
+        "covers": {"type": "string", "description": "Which bytes it's computed over, in words."},
+        "mask": {"type": "integer", "minimum": 0, "maximum": 255},
+        "source": {"$ref": "device.schema.json#/$defs/source_ref"},
+        "confidence": {"$ref": "device.schema.json#/$defs/confidence"},
+        "note": {"type": "string"}
+      }
+    },
+    "tables": {
+      "description": "Named lists of values that fields share (effect ids, models).",
+      "type": "object",
+      "additionalProperties": {"type": "array", "items": {"$ref": "device.schema.json#/$defs/choice"}}
+    },
+    "messages": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/message"}},
+    "quirks": {"type": "array", "items": {"$ref": "device.schema.json#/$defs/quirk"}},
+    "generated": {"$ref": "device.schema.json#/properties/generated"}
+  },
+
+  "$defs": {
+    "template": {
+      "type": "string",
+      "description": "The message's bytes: two hex digits per fixed byte, {name} for a param, a field or the checksum, F0 first and F7 last.",
+      "pattern": "^F0( ([0-9A-F]{2}|\\{[a-z0-9_]+\\}))* F7$"
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/field"}
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "description": {"type": "string"},
+        "bytes": {
+          "anyOf": [{"type": "integer", "minimum": 1}, {"const": "variable"}],
+          "description": "How many bytes it takes (1 when left out); variable runs to the checksum or F7."
+        },
+        "encoding": {
+          "enum": ["7bit", "14bit_ls_first", "14bit_ms_first", "ascii", "offset_binary", "bits", "packets"],
+          "description": "7bit: one byte as is (the default); 14bit_*: two 7-bit bytes; ascii: text, one character a byte; offset_binary: a signed value with its zero at offset; bits: a bit field (see bits); packets: repeated groups (see packet)."
+        },
+        "min": {"type": "integer"},
+        "max": {"type": "integer"},
+        "offset": {"type": "integer", "description": "offset_binary: the value that means zero."},
+        "unit": {"type": "string"},
+        "values": {"type": "array", "items": {"$ref": "device.schema.json#/$defs/choice"}},
+        "table": {"type": "string", "description": "A table of the protocol's whose values this field takes."},
+        "query": {"type": "integer", "description": "The value that asks for the current state instead of setting it (7F, 3FFF)."},
+        "bits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["bits", "name"],
+            "additionalProperties": false,
+            "properties": {
+              "bits": {"type": "string", "pattern": "^\\d+(-\\d+)?$", "description": "A bit or a range, 0 the lowest: 0, 3-1."},
+              "name": {"type": "string"},
+              "values": {"type": "array", "items": {"$ref": "device.schema.json#/$defs/choice"}}
+            }
+          }
+        },
+        "packet": {"$ref": "#/$defs/fields", "description": "packets: the fields of one group, in order."}
+      }
+    },
+    "message": {
+      "type": "object",
+      "required": ["id", "name", "direction", "template"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "name": {"type": "string"},
+        "feature": {"type": "string", "pattern": "^[a-z0-9_]+$", "description": "What a device's supports names it by: tuner, preset_name, scene_name, bypass, tempo, scene, ..."},
+        "direction": {"enum": ["to_device", "from_device"]},
+        "template": {"$ref": "#/$defs/template"},
+        "fields": {"$ref": "#/$defs/fields"},
+        "reply": {"type": "string", "description": "The id of the message the device answers with."},
+        "checksum": {"type": "boolean", "description": "false: this message carries none (where the protocol's others do)."},
+        "when": {"type": "string", "description": "from_device: when it's sent unasked."},
+        "setting": {"type": "string"},
+        "ports": {"type": "array", "items": {"enum": ["din", "trs", "usb", "ble"]}},
+        "description": {"type": "string"},
+        "source": {"$ref": "device.schema.json#/$defs/source_ref"},
+        "confidence": {"$ref": "device.schema.json#/$defs/confidence"},
+        "note": {"type": "string"}
+      }
+    }
+  }
+}

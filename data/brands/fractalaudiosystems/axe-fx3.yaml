@@ -1,0 +1,161 @@
+brand: Fractal Audio Systems
+device_name: Axe-Fx III
+device_type: guitar_processor
+url: https://www.fractalaudio.com/downloads/manuals/axe-fx-3/Axe-Fx-III-Owners-Manual.pdf
+midi_in: DIN5 / USB
+midi_thru: Yes
+midi_clock: Receives only
+phantom_power: None
+midi_inputs:
+  - {name: MIDI IN, type: 5pin}
+  - {name: USB, type: usb_device}
+midi_outputs:
+  - {name: MIDI OUT, type: 5pin}
+  - {name: MIDI THRU, type: 5pin}
+  - {name: USB, type: usb_device}
+
+midi_channel:
+  instructions: |+
+    Setup > MIDI/Remote > General > MIDI Channel: 1 to 16, or Omni to answer on every channel.
+
+midi_mapping:
+  description: |+
+    No CC is fixed. Scene Select, Scene Increment/Decrement, each block's bypass and channel,
+    Tempo Tap, Tuner, the looper's buttons, the input and output volumes and the 16 External
+    Controllers are each given a CC in Setup > MIDI/Remote (or by its Learn mode). The CCs below
+    are a suggestion to set up there, not defaults.
+
+pc:
+  description: |+
+    Bank select (CC 0, values 0-7) then a program change picks one of 1024 presets: bank * 128 + PC
+    (512 presets, banks 0-3, on the original Axe-Fx III). Preset 000 is bank 0, PC 0; a Display Offset
+    of 1 shows it as 001. Program changes can be turned off, offset (MIDI PC Offset) or remapped to a
+    preset and scene each (PC Mapping, which ignores bank select).
+
+cc:
+  - name: Scene Select
+    value: 34
+    description: 'Suggested: assign Scene Select to this CC (the manual''s own example). 0-7 select scenes 1-8; higher values cycle through them again.'
+    type: group
+    min: 0
+    max: 127
+    label: Scene
+    role: scene_select
+    kind: choice
+    choices:
+      - {value: 0, name: Scene 1, slot: 1}
+      - {value: 1, name: Scene 2, slot: 2}
+      - {value: 2, name: Scene 3, slot: 3}
+      - {value: 3, name: Scene 4, slot: 4}
+      - {value: 4, name: Scene 5, slot: 5}
+      - {value: 5, name: Scene 6, slot: 6}
+      - {value: 6, name: Scene 7, slot: 7}
+      - {value: 7, name: Scene 8, slot: 8}
+    suggested: true
+    note: Value mod 8, plus one, is the scene, so any value selects one.
+  - {name: Scene Increment, value: 123, description: 'Suggested: assign Scene Increment to this CC.', type: fixed, min: 0, max: 127, label: Scene +, role: scene_up, kind: trigger, send: 127, suggested: true, source: axe2}
+  - {name: Scene Decrement, value: 124, description: 'Suggested: assign Scene Decrement to this CC.', type: fixed, min: 0, max: 127, label: Scene -, role: scene_down, kind: trigger, send: 127, suggested: true, source: axe2}
+  - {name: Tempo Tap, value: 14, description: 'Suggested: assign Tempo Tap to this CC.', type: fixed, min: 0, max: 127, label: Tap, role: tap_tempo, kind: trigger, send: 127, suggested: true, source: axe2}
+  - {name: Tuner, value: 15, description: 'Suggested: assign Tuner to this CC.', type: group, min: 0, max: 127, label: Tuner, role: tuner, kind: toggle, off_value: 0, on_value: 127, suggested: true, source: axe2, note: The manual doesn't say which values turn it on and off.}
+  - {name: Input 1 Volume, value: 10, description: 'Suggested: assign Input 1 Volume to this CC.', type: variable, min: 0, max: 127, label: In 1, role: volume, slot: input 1, kind: range, suggested: true, source: axe2}
+  - {name: Output 1 Volume, value: 11, description: 'Suggested: assign Output 1 Volume to this CC.', type: variable, min: 0, max: 127, label: Out 1, role: volume, slot: output 1, kind: range, suggested: true, source: axe2}
+  - {name: Amp 1 Bypass, value: 37, description: 'Suggested: assign Amp 1''s bypass to this CC. 0-63 bypasses it, 64-127 engages it (Effect Bypass Mode: Value).', type: group, min: 0, max: 127, label: Amp 1, role: block_toggle, slot: amp 1, kind: toggle, off_value: 0, on_value: 127, on_from: 64, suggested: true, source: axe2}
+  - {name: Amp 2 Bypass, value: 38, description: 'Suggested: assign Amp 2''s bypass to this CC. 0-63 bypasses it, 64-127 engages it (Effect Bypass Mode: Value).', type: group, min: 0, max: 127, label: Amp 2, role: block_toggle, slot: amp 2, kind: toggle, off_value: 0, on_value: 127, on_from: 64, suggested: true, source: axe2}
+  - {name: Cab 1 Bypass, value: 39, description: 'Suggested: assign Cab 1''s bypass to this CC. 0-63 bypasses it, 64-127 engages it (Effect Bypass Mode: Value).', type: group, min: 0, max: 127, label: Cab 1, role: block_toggle, slot: cab 1, kind: toggle, off_value: 0, on_value: 127, on_from: 64, suggested: true, source: axe2}
+  - {name: Chorus 1 Bypass, value: 41, description: 'Suggested: assign Chorus 1''s bypass to this CC. 0-63 bypasses it, 64-127 engages it (Effect Bypass Mode: Value).', type: group, min: 0, max: 127, label: Chorus 1, role: block_toggle, slot: chorus 1, kind: toggle, off_value: 0, on_value: 127, on_from: 64, suggested: true, source: axe2}
+  - {name: Compressor 1 Bypass, value: 43, description: 'Suggested: assign Compressor 1''s bypass to this CC. 0-63 bypasses it, 64-127 engages it (Effect Bypass Mode: Value).', type: group, min: 0, max: 127, label: Comp 1, role: block_toggle, slot: compressor 1, kind: toggle, off_value: 0, on_value: 127, on_from: 64, suggested: true, source: axe2}
+  - {name: Delay 1 Bypass, value: 47, description: 'Suggested: assign Delay 1''s bypass to this CC. 0-63 bypasses it, 64-127 engages it (Effect Bypass Mode: Value).', type: group, min: 0, max: 127, label: Delay 1, role: block_toggle, slot: delay 1, kind: toggle, off_value: 0, on_value: 127, on_from: 64, suggested: true, source: axe2}
+  - {name: Delay 2 Bypass, value: 48, description: 'Suggested: assign Delay 2''s bypass to this CC. 0-63 bypasses it, 64-127 engages it (Effect Bypass Mode: Value).', type: group, min: 0, max: 127, label: Delay 2, role: block_toggle, slot: delay 2, kind: toggle, off_value: 0, on_value: 127, on_from: 64, suggested: true, source: axe2}
+  - {name: Drive 1 Bypass, value: 49, description: 'Suggested: assign Drive 1''s bypass to this CC. 0-63 bypasses it, 64-127 engages it (Effect Bypass Mode: Value).', type: group, min: 0, max: 127, label: Drive 1, role: block_toggle, slot: drive 1, kind: toggle, off_value: 0, on_value: 127, on_from: 64, suggested: true, source: axe2}
+  - {name: Drive 2 Bypass, value: 50, description: 'Suggested: assign Drive 2''s bypass to this CC. 0-63 bypasses it, 64-127 engages it (Effect Bypass Mode: Value).', type: group, min: 0, max: 127, label: Drive 2, role: block_toggle, slot: drive 2, kind: toggle, off_value: 0, on_value: 127, on_from: 64, suggested: true, source: axe2}
+  - {name: Flanger 1 Bypass, value: 56, description: 'Suggested: assign Flanger 1''s bypass to this CC. 0-63 bypasses it, 64-127 engages it (Effect Bypass Mode: Value).', type: group, min: 0, max: 127, label: Flange 1, role: block_toggle, slot: flanger 1, kind: toggle, off_value: 0, on_value: 127, on_from: 64, suggested: true, source: axe2}
+  - {name: Phaser 1 Bypass, value: 75, description: 'Suggested: assign Phaser 1''s bypass to this CC. 0-63 bypasses it, 64-127 engages it (Effect Bypass Mode: Value).', type: group, min: 0, max: 127, label: Phaser 1, role: block_toggle, slot: phaser 1, kind: toggle, off_value: 0, on_value: 127, on_from: 64, suggested: true, source: axe2}
+  - {name: Pitch 1 Bypass, value: 77, description: 'Suggested: assign Pitch 1''s bypass to this CC. 0-63 bypasses it, 64-127 engages it (Effect Bypass Mode: Value).', type: group, min: 0, max: 127, label: Pitch 1, role: block_toggle, slot: pitch 1, kind: toggle, off_value: 0, on_value: 127, on_from: 64, suggested: true, source: axe2}
+  - {name: Reverb 1 Bypass, value: 83, description: 'Suggested: assign Reverb 1''s bypass to this CC. 0-63 bypasses it, 64-127 engages it (Effect Bypass Mode: Value).', type: group, min: 0, max: 127, label: Reverb 1, role: block_toggle, slot: reverb 1, kind: toggle, off_value: 0, on_value: 127, on_from: 64, suggested: true, source: axe2}
+  - {name: Reverb 2 Bypass, value: 84, description: 'Suggested: assign Reverb 2''s bypass to this CC. 0-63 bypasses it, 64-127 engages it (Effect Bypass Mode: Value).', type: group, min: 0, max: 127, label: Reverb 2, role: block_toggle, slot: reverb 2, kind: toggle, off_value: 0, on_value: 127, on_from: 64, suggested: true, source: axe2}
+  - {name: Tremolo 1 Bypass, value: 90, description: 'Suggested: assign Tremolo 1''s bypass to this CC. 0-63 bypasses it, 64-127 engages it (Effect Bypass Mode: Value).', type: group, min: 0, max: 127, label: Trem 1, role: block_toggle, slot: tremolo 1, kind: toggle, off_value: 0, on_value: 127, on_from: 64, suggested: true, source: axe2}
+  - {name: Wah 1 Bypass, value: 97, description: 'Suggested: assign Wah 1''s bypass to this CC. 0-63 bypasses it, 64-127 engages it (Effect Bypass Mode: Value).', type: group, min: 0, max: 127, label: Wah 1, role: block_toggle, slot: wah 1, kind: toggle, off_value: 0, on_value: 127, on_from: 64, suggested: true, source: axe2}
+  - {name: Looper Record, value: 28, description: 'Suggested: assign the looper''s record to this CC.', type: fixed, min: 0, max: 127, label: Record, role: looper_record, kind: trigger, send: 127, suggested: true, source: axe2}
+  - {name: Looper Play, value: 29, description: 'Suggested: assign the looper''s play to this CC.', type: fixed, min: 0, max: 127, label: Play, role: looper_play, kind: trigger, send: 127, suggested: true, source: axe2}
+  - {name: Looper Once, value: 30, description: 'Suggested: assign the looper''s once to this CC.', type: fixed, min: 0, max: 127, label: Once, role: looper_once, kind: trigger, send: 127, suggested: true, source: axe2}
+  - {name: Looper Overdub, value: 31, description: 'Suggested: assign the looper''s overdub to this CC.', type: fixed, min: 0, max: 127, label: Overdub, role: looper_overdub, kind: trigger, send: 127, suggested: true, source: axe2}
+  - {name: Looper Reverse, value: 32, description: 'Suggested: assign the looper''s reverse to this CC.', type: fixed, min: 0, max: 127, label: Reverse, role: looper_reverse, kind: trigger, send: 127, suggested: true, source: axe2}
+  - {name: Looper Half Speed, value: 120, description: 'Suggested: assign the looper''s half to this CC.', type: fixed, min: 0, max: 127, label: Half, role: looper_half_speed, kind: trigger, send: 127, suggested: true, source: axe2}
+  - {name: Looper Undo, value: 121, description: 'Suggested: assign the looper''s undo to this CC.', type: fixed, min: 0, max: 127, label: Undo, role: looper_undo, kind: trigger, send: 127, suggested: true, source: axe2}
+  - {name: External Control 1, value: 16, description: 'Suggested: assign External Control 1 to this CC.', type: variable, min: 0, max: 127, label: Ext 1, role: parameter, slot: external 1, kind: range, suggested: true, source: axe2}
+  - {name: External Control 2, value: 17, description: 'Suggested: assign External Control 2 to this CC.', type: variable, min: 0, max: 127, label: Ext 2, role: parameter, slot: external 2, kind: range, suggested: true, source: axe2}
+  - {name: External Control 3, value: 18, description: 'Suggested: assign External Control 3 to this CC.', type: variable, min: 0, max: 127, label: Ext 3, role: parameter, slot: external 3, kind: range, suggested: true, source: axe2}
+  - {name: External Control 4, value: 19, description: 'Suggested: assign External Control 4 to this CC.', type: variable, min: 0, max: 127, label: Ext 4, role: parameter, slot: external 4, kind: range, suggested: true, source: axe2}
+
+# What follows is new: an optional superset of OpenMIDI's fields (README-proposal.md).
+firmware: '>=20.0 <21.0'
+channel:
+  omni: true
+  settable: true
+  note: Setup > MIDI/Remote > General > MIDI Channel.
+
+assignable:
+  setting: Setup > MIDI/Remote (the Bypass, Channel, External, Looper and Other pages)
+  note: Each function takes a CC number (1-127), a pedal or switch, or None; Learn mode assigns the next CC received.
+
+programs:
+  count: 1024
+  first_pc: 0
+  numbering: {label: '{n:03}'}
+  bank_select: {cc: 0, meaning: more_presets, size: 128}
+  note: 512 presets (banks 0-3) on the original Axe-Fx III. With PC Mapping on, bank select is ignored.
+
+sends:
+  - message: program_change
+    when: preset_change
+    setting: Setup > MIDI/Remote > General > Send MIDI PC
+    ports: [din]
+    note: On the channel chosen there, or every channel (Omni); Off sends none.
+  - message: {protocol: fractal_third_party, id: tempo_beat}
+    when: tempo
+    setting: Setup > MIDI/Remote > General > Send Realtime Sysex
+    ports: [din]
+    source: doc
+  - message: {protocol: fractal_third_party, id: tuner_data}
+    when: tuner
+    setting: Setup > MIDI/Remote > General > Send Realtime Sysex
+    ports: [din]
+    source: doc
+
+protocols:
+  - ref: fractal_third_party
+    params: {model: 0x10}
+    supports: [bypass, channel, scene, preset_name, scene_name, looper, tap_tempo, tuner, status, tempo]
+    setting: Setup > MIDI/Remote > General > Send Realtime Sysex (for the tempo and tuner messages it pushes)
+    source: doc
+
+quirks:
+  - It doesn't send MIDI clock; it follows clock received at MIDI IN.
+  - Effect Bypass Mode sets how a block's CC acts on its bypass, for every block; Value (0-63 bypassed, 64-127 engaged), or Toggle (any value flips it).
+  - The manual says Scene Increment and Decrement act on values above 63 in one place and on any value in another; 127 does it either way.
+  - With Ignore Redundant PC off, a preset's own program change reloads it, discarding unsaved changes.
+  - With PC Mapping on, each program change loads the preset and scene its table gives, and bank select is ignored.
+  - Messages received at MIDI IN go on to MIDI THRU.
+  - text: The realtime SysEx (tempo beats, tuner) goes out of the MIDI OUT jack only, not over USB.
+    source: doc
+
+sources:
+  - id: manual
+    kind: official
+    title: Axe-Fx III Owner's Manual, The MIDI/Remote Menu (pp. 77-81), Scenes & Channels (pp. 46-47), Tempo (p. 66), MIDI Reference Tables (p. 108)
+    url: https://www.fractalaudio.com/downloads/manuals/axe-fx-3/Axe-Fx-III-Owners-Manual.pdf
+    version: current as of firmware 20.x (Original, Mark II and Turbo)
+    read: '2026-12-18'
+  - id: doc
+    kind: official
+    title: Axe-Fx III MIDI for Third-Party Devices
+    url: https://www.fractalaudio.com/downloads/misc/Axe-Fx%20III%20MIDI%20for%203rd%20Party%20Devices.pdf
+    version: Revision 1.4 (firmware 1.13 or later)
+    read: '2026-12-18'
+  - id: axe2
+    kind: inferred
+    title: The Axe-Fx II's fixed CCs, suggested for the same functions on the Axe-Fx III
+    url: https://web.archive.org/web/20240122021304/https://wiki.fractalaudio.com/wiki/index.php?title=MIDI
+    note: The Fractal wiki's MIDI page (legacy devices) and OpenMIDI's axe-fxii.yaml agree on them. A scheme to set up, not a default.
+
+generated: {by: agent, reviewed: false}

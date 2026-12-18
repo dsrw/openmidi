@@ -1,0 +1,66 @@
+# What a control does: the vocabulary of `role`. A role says what a control does, not
+# how it's sent (a tuner switched by any value and one with an off/on pair are both
+# `tuner`). `slot` names which of several it is (a block, a footswitch, a pedal):
+# `required`, `optional` or `never` (quoted words, not YAML's yes/no).
+#
+# The list grows by pull request: add a role when a control doesn't fit one below,
+# with a one-line meaning, and use it in the file that needs it.
+
+roles:
+  # Presets and banks
+  preset_select:   {slot: never,    meaning: "Loads a preset by number."}
+  preset_up:       {slot: never,    meaning: "Loads the next preset."}
+  preset_down:     {slot: never,    meaning: "Loads the previous preset."}
+  bank_select:     {slot: never,    meaning: "Chooses the bank the next preset is taken from."}
+  bank_up:         {slot: never,    meaning: "Moves to the next bank."}
+  bank_down:       {slot: never,    meaning: "Moves to the previous bank."}
+  setlist_select:  {slot: never,    meaning: "Chooses a setlist: a set of presets of its own."}
+
+  # Scenes (snapshots, scenes, performances' slots: variations within a preset)
+  scene_select:    {slot: optional, meaning: "Loads a scene (snapshot) of the current preset."}
+  scene_up:        {slot: never,    meaning: "Loads the next scene."}
+  scene_down:      {slot: never,    meaning: "Loads the previous scene."}
+
+  # Effects
+  bypass:          {slot: never,    meaning: "Engages or bypasses the whole unit."}
+  block_toggle:    {slot: required, meaning: "Turns one block or effect on or off."}
+  block_channel:   {slot: required, meaning: "Chooses one block's channel (A, B, ...)."}
+
+  # Time
+  tap_tempo:       {slot: never,    meaning: "A tap of the tempo."}
+  tempo:           {slot: never,    meaning: "Sets the tempo by value."}
+
+  # Tuner
+  tuner:           {slot: never,    meaning: "Shows or hides the tuner (often muting)."}
+
+  # Looper
+  looper_record:   {slot: optional, meaning: "Starts recording a loop."}
+  looper_overdub:  {slot: optional, meaning: "Records over the loop."}
+  looper_play:     {slot: optional, meaning: "Plays the loop."}
+  looper_stop:     {slot: optional, meaning: "Stops the loop."}
+  looper_once:     {slot: optional, meaning: "Plays the loop once."}
+  looper_undo:     {slot: optional, meaning: "Undoes the last overdub (or redoes it)."}
+  looper_redo:     {slot: optional, meaning: "Redoes what undo took away."}
+  looper_clear:    {slot: optional, meaning: "Erases the loop."}
+  looper_half_speed: {slot: optional, meaning: "Plays the loop at half speed (or back to full)."}
+  looper_reverse:  {slot: optional, meaning: "Plays the loop backwards (or forwards again)."}
+
+  # Continuous
+  expression:      {slot: optional, meaning: "Stands for an expression pedal."}
+  volume:          {slot: optional, meaning: "A level: the unit's, or one input's or output's."}
+  wah:             {slot: optional, meaning: "A wah's position."}
+  mix:             {slot: optional, meaning: "Wet against dry."}
+  gain:            {slot: optional, meaning: "Drive or gain."}
+  parameter:       {slot: required, meaning: "A general-purpose knob or controller (knob 1-8, external control 1-16)."}
+  freeze:          {slot: optional, meaning: "Holds the sound: freeze, infinite repeats, hold."}
+
+  # Footswitch emulation
+  footswitch:      {slot: required, meaning: "Presses one of the device's own footswitches."}
+
+  # Display
+  view:            {slot: optional, meaning: "Changes what the device shows or its footswitch mode."}
+  page_next:       {slot: never,    meaning: "Shows the next page."}
+  page_prev:       {slot: never,    meaning: "Shows the previous page."}
+
+  # Rhythm
+  drum_play:       {slot: never,    meaning: "Starts or stops the built-in drum machine or rhythm."}

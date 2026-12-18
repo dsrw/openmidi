@@ -41,6 +41,21 @@ cc:
     min: 0
     max: '11'
     type: variable
+    label: Type 1
+    kind: choice
+    choices:
+      - {value: 0, name: Spectral}
+      - {value: 1, name: Reverse}
+      - {value: 2, name: Ice}
+      - {value: 3, name: Lo Fi}
+      - {value: 4, name: Filter}
+      - {value: 5, name: Reverb}
+      - {value: 6, name: dTape}
+      - {value: 7, name: dBucket}
+      - {value: 8, name: Digital}
+      - {value: 9, name: Drum}
+      - {value: 10, name: Oil Can}
+      - {value: 11, name: MultiTap}
   - name: Delay 2 TYPE Select
     value: '2'
     description: |-
@@ -59,42 +74,73 @@ cc:
     min: 0
     max: '11'
     type: variable
+    label: Type 2
+    kind: choice
+    choices:
+      - {value: 0, name: Spectral}
+      - {value: 1, name: Reverse}
+      - {value: 2, name: Ice}
+      - {value: 3, name: Lo Fi}
+      - {value: 4, name: Filter}
+      - {value: 5, name: Reverb}
+      - {value: 6, name: dTape}
+      - {value: 7, name: dBucket}
+      - {value: 8, name: Digital}
+      - {value: 9, name: Drum}
+      - {value: 10, name: Oil Can}
+      - {value: 11, name: MultiTap}
   - name: TIME Knob (1)
     value: '3'
     description: ''
     min: 0
     max: 127
     type: variable
+    label: Time 1
+    kind: range
   - name: TIME Knob (2)
     value: '4'
     description: ''
     min: 0
     max: 127
     type: variable
+    label: Time 2
+    kind: range
   - name: REPEATS Knob (1)
     value: '5'
     description: ''
     min: 0
     max: 127
     type: variable
+    label: Repeat 1
+    kind: range
   - name: REPEATS Knob (2)
     value: '6'
     description: ''
     min: 0
     max: 127
     type: variable
+    label: Repeat 2
+    kind: range
   - name: Output Level (1)
     value: '7'
     description: ''
     min: 0
     max: '100'
     type: variable
+    label: Level 1
+    role: volume
+    slot: delay 1
+    kind: range
   - name: Output Level (2)
     value: '8'
     description: ''
     min: 0
     max: '100'
     type: variable
+    label: Level 2
+    role: volume
+    slot: delay 2
+    kind: range
   - name: Pan (1)
     value: '9'
     description: |-
@@ -104,6 +150,9 @@ cc:
     min: 0
     max: '16'
     type: variable
+    label: Pan 1
+    kind: range
+    points: [[0, full left], [8, center], [16, full right]]
   - name: Pan (2)
     value: '10'
     description: |-
@@ -113,42 +162,61 @@ cc:
     min: 0
     max: '16'
     type: variable
+    label: Pan 2
+    kind: range
+    points: [[0, full left], [8, center], [16, full right]]
   - name: FILTER Knob (1)
     value: '11'
     description: ''
     min: 0
     max: 127
     type: variable
+    label: Filter 1
+    kind: range
   - name: FILTER Knob (2)
     value: '12'
     description: ''
     min: 0
     max: 127
     type: variable
+    label: Filter 2
+    kind: range
   - name: GRIT Knob (1)
     value: '13'
     description: ''
     min: 0
     max: 127
     type: variable
+    label: Grit 1
+    kind: range
   - name: GRIT Knob (2)
     value: '14'
     description: ''
     min: 0
     max: 127
     type: variable
+    label: Grit 2
+    kind: range
   - name: MIX Knob (1)
     value: '15'
     description: ''
     min: 0
     max: 127
     type: variable
+    label: Mix 1
+    role: mix
+    slot: delay 1
+    kind: range
   - name: MIX Knob (2)
     value: '16'
     description: ''
     min: 0
     max: 127
     type: variable
+    label: Mix 2
+    role: mix
+    slot: delay 2
+    kind: range
   - name: TAP Division (1)
     value: '17'
     description: |-
@@ -163,6 +231,17 @@ cc:
     min: 0
     max: '7'
     type: variable
+    label: Div 1
+    kind: choice
+    choices:
+      - {value: 0, name: Quarter}
+      - {value: 1, name: Dotted eighth}
+      - {value: 2, name: Eighth}
+      - {value: 3, name: Triplet}
+      - {value: 4, name: Sixteenth}
+      - {value: 5, name: Golden ratio}
+      - {value: 6, name: Silver ratio}
+      - {value: 7, name: Free}
   - name: TAP Division (2)
     value: '18'
     description: |-
@@ -177,90 +256,133 @@ cc:
     min: 0
     max: '7'
     type: variable
+    label: Div 2
+    kind: choice
+    choices:
+      - {value: 0, name: Quarter}
+      - {value: 1, name: Dotted eighth}
+      - {value: 2, name: Eighth}
+      - {value: 3, name: Triplet}
+      - {value: 4, name: Sixteenth}
+      - {value: 5, name: Golden ratio}
+      - {value: 6, name: Silver ratio}
+      - {value: 7, name: Free}
   - name: PARAM 1 Knob (1)
     value: '19'
     description: ''
     min: 0
     max: 127
     type: variable
+    label: Param1 1
+    kind: range
   - name: PARAM 1 Knob (2)
     value: '20'
     description: ''
     min: 0
     max: 127
     type: variable
+    label: Param1 2
+    kind: range
   - name: PARAM 2 Knob (1)
     value: '21'
     description: ''
     min: 0
     max: 127
     type: variable
+    label: Param2 1
+    kind: range
   - name: PARAM 2 Knob (2)
     value: '22'
     description: ''
     min: 0
     max: 127
     type: variable
+    label: Param2 2
+    kind: range
   - name: Swell (1)
     value: '23'
     description: (tracks in display)
     min: 0
     max: '28'
     type: variable
+    label: Swell 1
+    kind: range
   - name: Swell (2)
     value: '24'
     description: (tracks in display)
     min: 0
     max: '28'
     type: variable
+    label: Swell 2
+    kind: range
   - name: Duck Release (1)
     value: '25'
     description: (tracks in display)
     min: 0
     max: '20'
     type: variable
+    label: DuckRl 1
+    kind: range
   - name: Duck Release (2)
     value: '26'
     description: (tracks in display)
     min: 0
     max: '20'
     type: variable
+    label: DuckRl 2
+    kind: range
   - name: Duck Sensitivity (1)
     value: '27'
     description: (tracks in display)
     min: 0
     max: '18'
     type: variable
+    label: DuckSn 1
+    kind: range
   - name: Duck Sensitivity (2)
     value: '28'
     description: (tracks in display)
     min: 0
     max: '18'
     type: variable
+    label: DuckSn 2
+    kind: range
   - name: Mod Speed (1)
     value: '29'
     description: ''
     min: 0
     max: 127
     type: variable
+    label: Speed 1
+    kind: range
+    note: Some delay types use this CC for a parameter of their own (quirks).
   - name: Mod Speed (2)
     value: '30'
     description: ''
     min: 0
     max: 127
     type: variable
+    label: Speed 2
+    kind: range
+    note: Some delay types use this CC for a parameter of their own (quirks).
   - name: Mod Depth (1)
     value: '33'
     description: ''
     min: 0
     max: 127
     type: variable
+    label: Depth 1
+    kind: range
+    note: Some delay types use this CC for a parameter of their own (quirks).
   - name: Mod Depth (2)
     value: '34'
     description: ''
     min: 0
     max: 127
     type: variable
+    label: Depth 2
+    kind: range
+    note: Some delay types use this CC for a parameter of their own (quirks).
   - name: Smear (1)
     value: '35'
     description: |+
@@ -268,6 +390,8 @@ cc:
     min: 0
     max: '18'
     type: variable
+    label: Smear 1
+    kind: range
   - name: Smear (2)
     value: '36'
     description: |+
@@ -275,24 +399,37 @@ cc:
     min: 0
     max: '18'
     type: variable
+    label: Smear 2
+    kind: range
   - name: High Pass (1)
     value: '37'
     description: 0=off
     min: 0
     max: '19'
     type: variable
+    label: HPF 1
+    kind: range
+    points: [[0, 'off']]
   - name: High Pass (2)
     value: '38'
     description: 0=off
     min: 0
     max: '19'
     type: variable
+    label: HPF 2
+    kind: range
+    points: [[0, 'off']]
   - name: Looper Record
     value: '119'
     description: ''
     min: '1'
     max: '1'
     type: variable
+    label: Record
+    role: looper_record
+    kind: trigger
+    any_value: true
+    note: The manual takes any value.
   - name: Looper Play
     value: '120'
     description: |+
@@ -300,12 +437,22 @@ cc:
     min: '1'
     max: '1'
     type: variable
+    label: Play
+    role: looper_play
+    kind: trigger
+    any_value: true
+    note: The manual takes any value.
   - name: Looper Stop
     value: '121'
     description: ''
     min: '1'
     max: '1'
     type: variable
+    label: Stop
+    role: looper_stop
+    kind: trigger
+    any_value: true
+    note: The manual takes any value.
   - name: Looper Forward/Reverse
     value: '125'
     description: |
@@ -313,36 +460,57 @@ cc:
     min: '1'
     max: '1'
     type: variable
+    label: Reverse
+    role: looper_reverse
+    kind: trigger
+    any_value: true
   - name: Looper Full/Half Speed
     value: '26'
     description: Toggle
     min: '1'
     max: '1'
     type: variable
+    source: openmidi_contrib
+    confidence: low
+    note: The manual gives CC 126 (CC 26 is Delay 2's Duck Release); see the entry added below.
   - name: Global Pre/Post Looper Location
     value: '84'
     description: Toggle
     min: '1'
     max: '1'
     type: variable
+    label: LoopLoc
+    kind: trigger
+    any_value: true
   - name: 'Looper Undo '
     value: '98'
     description: Delete overdubs
     min: '1'
     max: '1'
     type: variable
+    label: Undo
+    role: looper_undo
+    kind: trigger
+    any_value: true
   - name: Looper Redo
     value: '90'
     description: ''
     min: '1'
     max: '1'
     type: variable
+    source: openmidi_contrib
+    confidence: low
+    note: The manual gives CC 99; see the entry added below.
   - name: Looper Level
     value: '127'
     description: ''
     min: 0
     max: '100'
     type: variable
+    label: LoopLvl
+    role: volume
+    slot: looper
+    kind: range
   - name: 1&2 Boost
     value: '122'
     description: |-
@@ -352,12 +520,21 @@ cc:
     min: 0
     max: '60'
     type: variable
+    label: Boost
+    kind: range
+    unit: dB
+    points: [[0, -3], [30, 0], [60, 3]]
   - name: 1&2 Persist
     value: '123'
     description: Delay Trails continue when bypassed? 0 = off. 127 = on.
     min: 0
     max: 127
     type: variable
+    label: Persist
+    kind: toggle
+    off_value: 0
+    on_value: 127
+    on_from: 1
   - name: Dual Delay Mode
     value: '124'
     description: |-
@@ -370,6 +547,15 @@ cc:
     min: 0
     max: '5'
     type: variable
+    label: Dual
+    kind: choice
+    choices:
+      - {value: 0, name: 'Off'}
+      - {value: 1, name: Parallel}
+      - {value: 2, name: Series 1 >> 2}
+      - {value: 3, name: Series 1 << 2}
+      - {value: 4, name: Split L | R}
+      - {value: 5, name: Split R | L}
   - name: '"A" Footswitch'
     value: '80'
     description: |-
@@ -378,6 +564,12 @@ cc:
     min: 0
     max: '127'
     type: variable
+    label: A
+    role: footswitch
+    slot: A
+    kind: momentary
+    press: 0
+    release: 127
   - name: '"B" Footswitch'
     value: '81'
     description: |-
@@ -386,6 +578,12 @@ cc:
     min: 0
     max: 127
     type: variable
+    label: B
+    role: footswitch
+    slot: B
+    kind: momentary
+    press: 0
+    release: 127
   - name: '"TAP" Footswitch'
     value: '82'
     description: |-
@@ -394,6 +592,12 @@ cc:
     min: 0
     max: 127
     type: variable
+    label: TAP
+    role: footswitch
+    slot: TAP
+    kind: momentary
+    press: 0
+    release: 127
   - name: Remote TAP Tempo
     value: '93'
     description: |-
@@ -402,6 +606,11 @@ cc:
     min: '1'
     max: '1'
     type: variable
+    label: Tap
+    role: tap_tempo
+    kind: trigger
+    any_value: true
+    note: The manual takes any value 0-127, one per tap.
   - name: Value Encoder
     value: '83'
     description: |2-
@@ -411,6 +620,11 @@ cc:
     min: 0
     max: '1'
     type: variable
+    label: Value
+    kind: choice
+    choices:
+      - {value: 0, name: Turn counter-clockwise}
+      - {value: 1, name: Turn clockwise}
   - name: Infinite Off/On
     value: '97'
     description: |-
@@ -419,6 +633,13 @@ cc:
     min: 0
     max: '1'
     type: variable
+    label: Infinite
+    role: freeze
+    kind: toggle
+    off_value: 0
+    on_value: 1
+    on_from: 1
+    note: The manual takes 1-127 as on.
   - name: Expression Pedal
     value: '100'
     description: |-
@@ -432,6 +653,9 @@ cc:
     min: 0
     max: 127
     type: variable
+    label: EXP
+    role: expression
+    kind: range
   - name: Preset Bypass
     value: '102'
     description: |-
@@ -440,6 +664,13 @@ cc:
     min: 0
     max: '1'
     type: variable
+    label: Bypass
+    role: bypass
+    kind: toggle
+    off_value: 0
+    on_value: 1
+    on_from: 1
+    note: The manual takes 1-127 as engaged.
   - name: MIDI Patch Bank
     value: 0
     description: |-
@@ -457,3 +688,831 @@ cc:
     min: 0
     max: '2'
     type: variable
+    label: Bank
+    role: bank_select
+    kind: choice
+    choices:
+      - {value: 0, name: Bank 0 (000A-063B)}
+      - {value: 1, name: Bank 1 (064A-127B)}
+      - {value: 2, name: Bank 2 (128A-149B)}
+  # Entries added from the manual's MIDI CC reference (pp. 99-105).
+  - name: Delay 1 Input Level
+    value: 31
+    description: Delay 1's input level.
+    type: variable
+    min: 0
+    max: 127
+    label: Input 1
+    role: volume
+    slot: delay 1 input
+    kind: range
+  - name: Delay 1 Bypass
+    value: 113
+    description: 0 bypasses Delay 1, 1-127 engages it.
+    type: group
+    min: 0
+    max: 127
+    label: Delay 1
+    role: block_toggle
+    slot: delay 1
+    kind: toggle
+    off_value: 0
+    on_value: 127
+    on_from: 1
+  - name: Delay 2 Input Level
+    value: 32
+    description: Delay 2's input level.
+    type: variable
+    min: 0
+    max: 127
+    label: Input 2
+    role: volume
+    slot: delay 2 input
+    kind: range
+  - name: Delay 2 Bypass
+    value: 114
+    description: 0 bypasses Delay 2, 1-127 engages it.
+    type: group
+    min: 0
+    max: 127
+    label: Delay 2
+    role: block_toggle
+    slot: delay 2
+    kind: toggle
+    off_value: 0
+    on_value: 127
+    on_from: 1
+  - name: Looper Full/Half Speed (CC 126)
+    value: 126
+    description: Any value switches the looper between full and half speed.
+    type: fixed
+    min: 0
+    max: 127
+    label: Half
+    role: looper_half_speed
+    kind: trigger
+    any_value: true
+  - name: Looper Redo (CC 99)
+    value: 99
+    description: Any value redoes what Undo took away.
+    type: fixed
+    min: 0
+    max: 127
+    label: Redo
+    role: looper_redo
+    kind: trigger
+    any_value: true
+  # Delay-type parameters (pp. 102-104): each acts while its delay type is chosen.
+  - name: Spectral Grain Shape (1)
+    value: 103
+    description: 'Spectral: the grain''s shape.'
+    type: group
+    min: 0
+    max: 4
+    kind: choice
+    choices:
+      - {value: 0, name: Soft}
+      - {value: 1, name: Swell}
+      - {value: 2, name: Soft pluck}
+      - {value: 3, name: Pluck}
+      - {value: 4, name: Bounce}
+  - name: Spectral Grain Shape (2)
+    value: 104
+    description: 'Spectral: the grain''s shape.'
+    type: group
+    min: 0
+    max: 4
+    kind: choice
+    choices:
+      - {value: 0, name: Soft}
+      - {value: 1, name: Swell}
+      - {value: 2, name: Soft pluck}
+      - {value: 3, name: Pluck}
+      - {value: 4, name: Bounce}
+  - name: Spectral Direction (1)
+    value: 107
+    description: 'Spectral: the grains'' direction.'
+    type: group
+    min: 0
+    max: 2
+    kind: choice
+    choices:
+      - {value: 0, name: Forward}
+      - {value: 1, name: Reverse}
+      - {value: 2, name: Both}
+  - name: Spectral Direction (2)
+    value: 108
+    description: 'Spectral: the grains'' direction.'
+    type: group
+    min: 0
+    max: 2
+    kind: choice
+    choices:
+      - {value: 0, name: Forward}
+      - {value: 1, name: Reverse}
+      - {value: 2, name: Both}
+  - name: Spectral Octave (1)
+    value: 109
+    description: 'Spectral: octave.'
+    type: variable
+    min: 0
+    max: 20
+    kind: range
+  - name: Spectral Octave (2)
+    value: 110
+    description: 'Spectral: octave.'
+    type: variable
+    min: 0
+    max: 20
+    kind: range
+  - name: Spectral Density Sync (1)
+    value: 111
+    description: 'Spectral: 0 off, 1 on.'
+    type: group
+    min: 0
+    max: 1
+    kind: toggle
+    off_value: 0
+    on_value: 1
+  - name: Spectral Density Sync (2)
+    value: 112
+    description: 'Spectral: 0 off, 1 on.'
+    type: group
+    min: 0
+    max: 1
+    kind: toggle
+    off_value: 0
+    on_value: 1
+  - name: Ice Interval (1)
+    value: 53
+    description: 'Ice: the pitch interval of the slices.'
+    type: group
+    min: 0
+    max: 29
+    kind: choice
+    choices:
+      - {value: 0, name: -Octave}
+      - {value: 1, name: -Maj 7th}
+      - {value: 2, name: -Min 7th}
+      - {value: 3, name: -Maj 6th}
+      - {value: 4, name: -Min 6th}
+      - {value: 5, name: -5th}
+      - {value: 6, name: -Tritone}
+      - {value: 7, name: -4th}
+      - {value: 8, name: -Maj 3rd}
+      - {value: 9, name: -Min 3rd}
+      - {value: 10, name: -Maj 2nd}
+      - {value: 11, name: -Min 2nd}
+      - {value: 12, name: -50 cents}
+      - {value: 13, name: -25 cents}
+      - {value: 14, name: +25 cents}
+      - {value: 15, name: +50 cents}
+      - {value: 16, name: +Min 2nd}
+      - {value: 17, name: +Maj 2nd}
+      - {value: 18, name: +Min 3rd}
+      - {value: 19, name: +Maj 3rd}
+      - {value: 20, name: +4th}
+      - {value: 21, name: +Tritone}
+      - {value: 22, name: +5th}
+      - {value: 23, name: +Min 6th}
+      - {value: 24, name: +Maj 6th}
+      - {value: 25, name: +Min 7th}
+      - {value: 26, name: +Maj 7th}
+      - {value: 27, name: +Octave}
+      - {value: 28, name: +Octave & +5th}
+      - {value: 29, name: +2 Octaves}
+    confidence: medium
+    note: The manual's range says 0-27 but its list runs to 29.
+  - name: Ice Interval (2)
+    value: 54
+    description: 'Ice: the pitch interval of the slices.'
+    type: group
+    min: 0
+    max: 29
+    kind: choice
+    choices:
+      - {value: 0, name: -Octave}
+      - {value: 1, name: -Maj 7th}
+      - {value: 2, name: -Min 7th}
+      - {value: 3, name: -Maj 6th}
+      - {value: 4, name: -Min 6th}
+      - {value: 5, name: -5th}
+      - {value: 6, name: -Tritone}
+      - {value: 7, name: -4th}
+      - {value: 8, name: -Maj 3rd}
+      - {value: 9, name: -Min 3rd}
+      - {value: 10, name: -Maj 2nd}
+      - {value: 11, name: -Min 2nd}
+      - {value: 12, name: -50 cents}
+      - {value: 13, name: -25 cents}
+      - {value: 14, name: +25 cents}
+      - {value: 15, name: +50 cents}
+      - {value: 16, name: +Min 2nd}
+      - {value: 17, name: +Maj 2nd}
+      - {value: 18, name: +Min 3rd}
+      - {value: 19, name: +Maj 3rd}
+      - {value: 20, name: +4th}
+      - {value: 21, name: +Tritone}
+      - {value: 22, name: +5th}
+      - {value: 23, name: +Min 6th}
+      - {value: 24, name: +Maj 6th}
+      - {value: 25, name: +Min 7th}
+      - {value: 26, name: +Maj 7th}
+      - {value: 27, name: +Octave}
+      - {value: 28, name: +Octave & +5th}
+      - {value: 29, name: +2 Octaves}
+    confidence: medium
+    note: The manual's range says 0-27 but its list runs to 29.
+  - name: Ice Slice (1)
+    value: 55
+    description: 'Ice: slice length.'
+    type: group
+    min: 0
+    max: 2
+    kind: choice
+    choices:
+      - {value: 0, name: Short}
+      - {value: 1, name: Medium}
+      - {value: 2, name: Long}
+  - name: Ice Slice (2)
+    value: 56
+    description: 'Ice: slice length.'
+    type: group
+    min: 0
+    max: 2
+    kind: choice
+    choices:
+      - {value: 0, name: Short}
+      - {value: 1, name: Medium}
+      - {value: 2, name: Long}
+  - name: Ice Blend (1)
+    value: 57
+    description: 'Ice: blend.'
+    type: variable
+    min: 0
+    max: 20
+    kind: range
+  - name: Ice Blend (2)
+    value: 58
+    description: 'Ice: blend.'
+    type: variable
+    min: 0
+    max: 20
+    kind: range
+  - name: Lo Fi Sample Rate (1)
+    value: 59
+    description: 'Lo Fi: sample rate, 750 Hz to 96 kHz.'
+    type: variable
+    min: 0
+    max: 20
+    kind: range
+    unit: Hz
+    points: [[0, 750], [20, 96000]]
+  - name: Lo Fi Sample Rate (2)
+    value: 60
+    description: 'Lo Fi: sample rate, 750 Hz to 96 kHz.'
+    type: variable
+    min: 0
+    max: 20
+    kind: range
+    unit: Hz
+    points: [[0, 750], [20, 96000]]
+  - name: Lo Fi Bit Depth (1)
+    value: 61
+    description: 'Lo Fi: bit depth, 4 to 32 bits.'
+    type: variable
+    min: 0
+    max: 20
+    kind: range
+    unit: bits
+    points: [[0, 4], [20, 32]]
+  - name: Lo Fi Bit Depth (2)
+    value: 62
+    description: 'Lo Fi: bit depth, 4 to 32 bits.'
+    type: variable
+    min: 0
+    max: 20
+    kind: range
+    unit: bits
+    points: [[0, 4], [20, 32]]
+  - name: Lo Fi Lo Fi Mix (1)
+    value: 63
+    description: 'Lo Fi: its own mix.'
+    type: variable
+    min: 0
+    max: 20
+    kind: range
+  - name: Lo Fi Lo Fi Mix (2)
+    value: 64
+    description: 'Lo Fi: its own mix.'
+    type: variable
+    min: 0
+    max: 20
+    kind: range
+  - name: Lo Fi Vinyl (1)
+    value: 65
+    description: 'Lo Fi: vinyl.'
+    type: variable
+    min: 0
+    max: 18
+    kind: range
+  - name: Lo Fi Vinyl (2)
+    value: 66
+    description: 'Lo Fi: vinyl.'
+    type: variable
+    min: 0
+    max: 18
+    kind: range
+  - name: Lo Fi Filter Shape (1)
+    value: 67
+    description: 'Lo Fi: the filter''s character.'
+    type: group
+    min: 0
+    max: 8
+    kind: choice
+    choices:
+      - {value: 0, name: 'Off'}
+      - {value: 1, name: Vintage}
+      - {value: 2, name: Victrola}
+      - {value: 3, name: Clock radio}
+      - {value: 4, name: Bullhorn}
+      - {value: 5, name: Cheerleader}
+      - {value: 6, name: Antique telephone}
+      - {value: 7, name: Cell phone}
+      - {value: 8, name: Intercom}
+  - name: Lo Fi Filter Shape (2)
+    value: 68
+    description: 'Lo Fi: the filter''s character.'
+    type: group
+    min: 0
+    max: 8
+    kind: choice
+    choices:
+      - {value: 0, name: 'Off'}
+      - {value: 1, name: Vintage}
+      - {value: 2, name: Victrola}
+      - {value: 3, name: Clock radio}
+      - {value: 4, name: Bullhorn}
+      - {value: 5, name: Cheerleader}
+      - {value: 6, name: Antique telephone}
+      - {value: 7, name: Cell phone}
+      - {value: 8, name: Intercom}
+  - name: Filter Filter LFO (1)
+    value: 69
+    description: 'Filter: the LFO''s shape.'
+    type: group
+    min: 0
+    max: 10
+    kind: choice
+    choices:
+      - {value: 0, name: +Triangle}
+      - {value: 1, name: -Triangle}
+      - {value: 2, name: -Square}
+      - {value: 3, name: +Square}
+      - {value: 4, name: +Sine}
+      - {value: 5, name: -Sine}
+      - {value: 6, name: Ramp}
+      - {value: 7, name: Saw}
+      - {value: 8, name: Random}
+      - {value: 9, name: Down}
+      - {value: 10, name: Up}
+  - name: Filter Filter LFO (2)
+    value: 70
+    description: 'Filter: the LFO''s shape.'
+    type: group
+    min: 0
+    max: 10
+    kind: choice
+    choices:
+      - {value: 0, name: +Triangle}
+      - {value: 1, name: -Triangle}
+      - {value: 2, name: -Square}
+      - {value: 3, name: +Square}
+      - {value: 4, name: +Sine}
+      - {value: 5, name: -Sine}
+      - {value: 6, name: Ramp}
+      - {value: 7, name: Saw}
+      - {value: 8, name: Random}
+      - {value: 9, name: Down}
+      - {value: 10, name: Up}
+  - name: Filter Filter Speed (1)
+    value: 71
+    description: 'Filter: speed, 1/32 to 32/1.'
+    type: variable
+    min: 0
+    max: 34
+    kind: range
+    points: [[0, 1/32], [34, 32/1]]
+  - name: Filter Filter Speed (2)
+    value: 72
+    description: 'Filter: speed, 1/32 to 32/1.'
+    type: variable
+    min: 0
+    max: 34
+    kind: range
+    points: [[0, 1/32], [34, 32/1]]
+  - name: Filter Filter Depth (1)
+    value: 73
+    description: 'Filter: depth.'
+    type: variable
+    min: 0
+    max: 18
+    kind: range
+  - name: Filter Filter Depth (2)
+    value: 74
+    description: 'Filter: depth.'
+    type: variable
+    min: 0
+    max: 18
+    kind: range
+  - name: Filter Filter Q (1)
+    value: 75
+    description: 'Filter: resonance, 0.5 to 10.0.'
+    type: variable
+    min: 0
+    max: 11
+    kind: range
+    unit: Q
+    points: [[0, 0.5], [11, 10.0]]
+  - name: Filter Filter Q (2)
+    value: 76
+    description: 'Filter: resonance, 0.5 to 10.0.'
+    type: variable
+    min: 0
+    max: 11
+    kind: range
+    unit: Q
+    points: [[0, 0.5], [11, 10.0]]
+  - name: Filter Trem LFO (1)
+    value: 77
+    description: 'Filter: the tremolo LFO''s shape.'
+    type: group
+    min: 0
+    max: 4
+    kind: choice
+    choices:
+      - {value: 0, name: Triangle}
+      - {value: 1, name: Square}
+      - {value: 2, name: Sine}
+      - {value: 3, name: Ramp}
+      - {value: 4, name: Saw}
+  - name: Filter Trem LFO (2)
+    value: 78
+    description: 'Filter: the tremolo LFO''s shape.'
+    type: group
+    min: 0
+    max: 4
+    kind: choice
+    choices:
+      - {value: 0, name: Triangle}
+      - {value: 1, name: Square}
+      - {value: 2, name: Sine}
+      - {value: 3, name: Ramp}
+      - {value: 4, name: Saw}
+  - name: Filter Trem Speed (1)
+    value: 85
+    description: 'Filter: tremolo speed, 1/32 to 32/1.'
+    type: variable
+    min: 0
+    max: 34
+    kind: range
+    points: [[0, 1/32], [34, 32/1]]
+  - name: Filter Trem Speed (2)
+    value: 86
+    description: 'Filter: tremolo speed, 1/32 to 32/1.'
+    type: variable
+    min: 0
+    max: 34
+    kind: range
+    points: [[0, 1/32], [34, 32/1]]
+  - name: Filter Trem Depth (1)
+    value: 87
+    description: 'Filter: tremolo depth.'
+    type: variable
+    min: 0
+    max: 18
+    kind: range
+  - name: Filter Trem Depth (2)
+    value: 88
+    description: 'Filter: tremolo depth.'
+    type: variable
+    min: 0
+    max: 18
+    kind: range
+  - name: dTape Low Contour (1)
+    value: 41
+    description: 'dTape: low contour.'
+    type: variable
+    min: 0
+    max: 21
+    kind: range
+  - name: dTape Low Contour (2)
+    value: 42
+    description: 'dTape: low contour.'
+    type: variable
+    min: 0
+    max: 21
+    kind: range
+  - name: dTape Voice (1)
+    value: 43
+    description: 'dTape: voicing.'
+    type: group
+    min: 0
+    max: 1
+    kind: choice
+    choices:
+      - {value: 0, name: MX}
+      - {value: 1, name: Classic}
+  - name: dTape Voice (2)
+    value: 44
+    description: 'dTape: voicing.'
+    type: group
+    min: 0
+    max: 1
+    kind: choice
+    choices:
+      - {value: 0, name: MX}
+      - {value: 1, name: Classic}
+  - name: dBucket Voice (1)
+    value: 45
+    description: 'dBucket: voicing.'
+    type: group
+    min: 0
+    max: 1
+    kind: choice
+    choices:
+      - {value: 0, name: MX}
+      - {value: 1, name: Classic}
+  - name: dBucket Voice (2)
+    value: 46
+    description: 'dBucket: voicing.'
+    type: group
+    min: 0
+    max: 1
+    kind: choice
+    choices:
+      - {value: 0, name: MX}
+      - {value: 1, name: Classic}
+  - name: Digital Repeat Dynamics (1)
+    value: 47
+    description: 'Digital: 0 off, 1 on.'
+    type: group
+    min: 0
+    max: 1
+    kind: toggle
+    off_value: 0
+    on_value: 1
+  - name: Digital Repeat Dynamics (2)
+    value: 48
+    description: 'Digital: 0 off, 1 on.'
+    type: group
+    min: 0
+    max: 1
+    kind: toggle
+    off_value: 0
+    on_value: 1
+  - name: Digital Voice (1)
+    value: 49
+    description: 'Digital: voicing.'
+    type: group
+    min: 0
+    max: 1
+    kind: choice
+    choices:
+      - {value: 0, name: MX}
+      - {value: 1, name: Classic}
+  - name: Digital Voice (2)
+    value: 50
+    description: 'Digital: voicing.'
+    type: group
+    min: 0
+    max: 1
+    kind: choice
+    choices:
+      - {value: 0, name: MX}
+      - {value: 1, name: Classic}
+  - name: Drum Low Cut (1)
+    value: 115
+    description: 'Drum: low cut.'
+    type: variable
+    min: 0
+    max: 127
+    kind: range
+  - name: Drum Low Cut (2)
+    value: 116
+    description: 'Drum: low cut.'
+    type: variable
+    min: 0
+    max: 127
+    kind: range
+  - name: Drum Spacing (1)
+    value: 117
+    description: 'Drum: head spacing.'
+    type: group
+    min: 0
+    max: 3
+    kind: choice
+    choices:
+      - {value: 0, name: Even}
+      - {value: 1, name: Triplet}
+      - {value: 2, name: Golden ratio}
+      - {value: 3, name: Silver ratio}
+  - name: Drum Spacing (2)
+    value: 118
+    description: 'Drum: head spacing.'
+    type: group
+    min: 0
+    max: 3
+    kind: choice
+    choices:
+      - {value: 0, name: Even}
+      - {value: 1, name: Triplet}
+      - {value: 2, name: Golden ratio}
+      - {value: 3, name: Silver ratio}
+  - name: Oil Can Head Select (1)
+    value: 51
+    description: 'Oil Can: which heads.'
+    type: group
+    min: 0
+    max: 2
+    kind: choice
+    choices:
+      - {value: 0, name: Long}
+      - {value: 1, name: Short}
+      - {value: 2, name: Both}
+  - name: Oil Can Head Select (2)
+    value: 52
+    description: 'Oil Can: which heads.'
+    type: group
+    min: 0
+    max: 2
+    kind: choice
+    choices:
+      - {value: 0, name: Long}
+      - {value: 1, name: Short}
+      - {value: 2, name: Both}
+  - name: MultiTap Grid (1)
+    value: 89
+    description: 'MultiTap: the grid.'
+    type: group
+    min: 0
+    max: 3
+    kind: choice
+    choices:
+      - {value: 0, name: 16th}
+      - {value: 1, name: Swing 16th}
+      - {value: 2, name: Triplet}
+      - {value: 3, name: 'Off'}
+  - name: MultiTap Grid (2)
+    value: 90
+    description: 'MultiTap: the grid.'
+    type: group
+    min: 0
+    max: 3
+    kind: choice
+    choices:
+      - {value: 0, name: 16th}
+      - {value: 1, name: Swing 16th}
+      - {value: 2, name: Triplet}
+      - {value: 3, name: 'Off'}
+  - name: MultiTap Pattern Template (1)
+    value: 91
+    description: 'MultiTap: patterns Classic 1 to Classic 16.'
+    type: group
+    min: 0
+    max: 15
+    kind: choice
+    choices:
+      - {value: 0, name: Classic 1}
+      - {value: 1, name: Classic 2}
+      - {value: 2, name: Classic 3}
+      - {value: 3, name: Classic 4}
+      - {value: 4, name: Classic 5}
+      - {value: 5, name: Classic 6}
+      - {value: 6, name: Classic 7}
+      - {value: 7, name: Classic 8}
+      - {value: 8, name: Classic 9}
+      - {value: 9, name: Classic 10}
+      - {value: 10, name: Classic 11}
+      - {value: 11, name: Classic 12}
+      - {value: 12, name: Classic 13}
+      - {value: 13, name: Classic 14}
+      - {value: 14, name: Classic 15}
+      - {value: 15, name: Classic 16}
+  - name: MultiTap Pattern Template (2)
+    value: 92
+    description: 'MultiTap: patterns Classic 1 to Classic 16.'
+    type: group
+    min: 0
+    max: 15
+    kind: choice
+    choices:
+      - {value: 0, name: Classic 1}
+      - {value: 1, name: Classic 2}
+      - {value: 2, name: Classic 3}
+      - {value: 3, name: Classic 4}
+      - {value: 4, name: Classic 5}
+      - {value: 5, name: Classic 6}
+      - {value: 6, name: Classic 7}
+      - {value: 7, name: Classic 8}
+      - {value: 8, name: Classic 9}
+      - {value: 9, name: Classic 10}
+      - {value: 10, name: Classic 11}
+      - {value: 11, name: Classic 12}
+      - {value: 12, name: Classic 13}
+      - {value: 13, name: Classic 14}
+      - {value: 14, name: Classic 15}
+      - {value: 15, name: Classic 16}
+  - name: MultiTap Feedback Mode (1)
+    value: 95
+    description: 'MultiTap: feedback mode.'
+    type: group
+    min: 0
+    max: 5
+    kind: choice
+    choices:
+      - {value: 0, name: 1 beat}
+      - {value: 1, name: 2 beat}
+      - {value: 2, name: 3 beat}
+      - {value: 3, name: 4 beat}
+      - {value: 4, name: Parallel}
+      - {value: 5, name: Input}
+  - name: MultiTap Feedback Mode (2)
+    value: 96
+    description: 'MultiTap: feedback mode.'
+    type: group
+    min: 0
+    max: 5
+    kind: choice
+    choices:
+      - {value: 0, name: 1 beat}
+      - {value: 1, name: 2 beat}
+      - {value: 2, name: 3 beat}
+      - {value: 3, name: 4 beat}
+      - {value: 4, name: Parallel}
+      - {value: 5, name: Input}
+
+notes:
+  # The manual's looper note map (pp. 100-101): note on, with the velocity shown.
+  - {name: Looper Record, number: 0, min: 1, max: 127, label: Record, role: looper_record, kind: trigger, any_value: true}
+  - {name: Looper Play, number: 2, min: 1, max: 127, label: Play, role: looper_play, kind: trigger, any_value: true}
+  - {name: Looper Stop, number: 4, min: 1, max: 127, label: Stop, role: looper_stop, kind: trigger, any_value: true}
+  - {name: Looper Forward/Reverse, number: 4, min: 1, max: 127, label: Reverse, role: looper_reverse, kind: trigger, any_value: true,
+     confidence: low, note: The manual gives note 4 here as well as for Stop; one of them is likely a misprint.}
+  - {name: Looper Full/Half Speed, number: 16, min: 1, max: 127, label: Half, role: looper_half_speed, kind: trigger, any_value: true}
+  - {name: Looper Undo, number: 7, min: 1, max: 127, label: Undo, role: looper_undo, kind: trigger, any_value: true}
+  - {name: Looper Redo, number: 9, min: 1, max: 127, label: Redo, role: looper_redo, kind: trigger, any_value: true}
+  - {name: Looper Reverse, number: 21, min: 127, max: 127, label: Rev, role: looper_reverse, kind: trigger, send: 127}
+  - {name: Looper Forward, number: 19, min: 0, max: 0, label: Fwd, kind: trigger, send: 0}
+  - {name: Looper Half Speed, number: 24, min: 127, max: 127, label: Half, role: looper_half_speed, kind: trigger, send: 127}
+  - {name: Looper Full Speed, number: 23, min: 0, max: 0, label: Full, kind: trigger, send: 0}
+
+# What follows is new: an optional superset of OpenMIDI's fields (README-proposal.md).
+firmware: '>=1.18'
+channel:
+  default: 1
+  settable: true
+  note: Global Settings > MIDI Channel.
+
+programs:
+  count: 300
+  first_pc: 0
+  numbering: {banks: 150, per_bank: 2, first_bank: 0, label: '{bank:03}{slot:A}'}
+  bank_select: {cc: 0, meaning: more_presets, size: 128}
+  note: Bank 0 holds 000A-063B, bank 1 064A-127B, bank 2 128A-149B (PC 0-43). It powers up in bank 0.
+
+sends:
+  - message: program_change
+    when: preset_change
+    setting: Global Settings > MIDI PC
+    default: false
+    ports: [din, trs]
+  - message: control_change
+    when: control_change
+    setting: Global Settings > MIDI CC
+    default: false
+    ports: [din, trs]
+    note: The CCs above, as its own knobs and switches move.
+
+quirks:
+  - The MIDI CC, MIDI PC and MIDI THRU settings apply to the 5-pin and TRS ports, not USB.
+  - With EXP Mode set to MIDI, the EXP jack takes MIDI in on its tip and sends on its ring.
+  - It follows MIDI clock only in presets whose MIDI Clock is on (off by default); the manual doesn't say it sends clock.
+  - MIDI THRU echoes a message only on the kind of port it came in on.
+  - CCs 29-30 and 33-34 are Mod Speed and Depth, but Spectral and dTape use them for parameters of their own.
+  - The manual lists Spectral's Stretch on CC 33-34 as 0-255, more than a CC can send; it's left out.
+
+sources:
+  - id: manual
+    kind: official
+    title: TimeLine MX User Manual, MIDI Program Changes Reference and MIDI CC Reference (pp. 97-105), Global Settings (pp. 58-64)
+    url: https://www.strymon.net/manuals/TimeLineMX_UserManual_RevA.pdf
+    version: Rev A, for firmware 1.18 and later
+    read: '2026-12-18'
+  - id: openmidi_contrib
+    kind: community
+    title: This file as contributed to OpenMIDI, before these fields
+    url: https://github.com/Morningstar-Engineering/openmidi/blob/7f5899229718c1affda761c85d84ddb709d24beb/data/brands/strymon/timelinemx.yaml
+    note: Its entries agree with the manual but for two looper CC numbers, marked.
+
+generated: {by: agent, reviewed: false}

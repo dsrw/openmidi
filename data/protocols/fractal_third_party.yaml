@@ -1,0 +1,409 @@
+# Fractal Audio's SysEx for third-party controllers: set and query block bypass and
+# channel, the scene, preset and scene names, the looper, tempo and the tuner, plus
+# what the unit pushes unasked (tempo beats, tuner readings). Devices name their model
+# byte in params. Only what the source document states; the checksum's coverage is
+# from the Fractal wiki (sourced separately).
+protocol: fractal_third_party
+title: Fractal Audio third-party MIDI (Axe-Fx III generation)
+description: Every message starts F0 00 01 74, then the model byte and an opcode, and ends with an XOR checksum and F7 (the unit's pushed messages carry no checksum).
+firmware: Axe-Fx III firmware 1.13 or later
+
+params:
+  model:
+    description: The device's SysEx model byte (10 hex for the Axe-Fx III, in the source document).
+
+checksum:
+  field: cs
+  method: xor
+  covers: Every byte from F0 to the one before the checksum.
+  mask: 127
+  source: wiki
+  note: The document says only that cs is an XOR checksum; the bytes it covers and the 7-bit mask are the wiki's.
+
+messages:
+  - id: bypass_set
+    name: Set or query a block's bypass
+    feature: bypass
+    direction: to_device
+    template: F0 00 01 74 {model} 0A {effect} {state} {cs} F7
+    fields:
+      effect: {bytes: 2, encoding: 14bit_ls_first, table: effect_ids}
+      state:
+        values: [{value: 0, name: engaged}, {value: 1, name: bypassed}]
+        query: 127
+    reply: bypass_state
+  - id: bypass_state
+    name: A block's bypass
+    feature: bypass
+    direction: from_device
+    template: F0 00 01 74 {model} 0A {effect} {state} {cs} F7
+    fields:
+      effect: {bytes: 2, encoding: 14bit_ls_first, table: effect_ids}
+      state: {values: [{value: 0, name: engaged}, {value: 1, name: bypassed}]}
+
+  - id: channel_set
+    name: Set or query a block's channel
+    feature: channel
+    direction: to_device
+    template: F0 00 01 74 {model} 0B {effect} {channel} {cs} F7
+    fields:
+      effect: {bytes: 2, encoding: 14bit_ls_first, table: effect_ids}
+      channel: {min: 0, max: 3, query: 127}
+    reply: channel_state
+  - id: channel_state
+    name: A block's channel
+    feature: channel
+    direction: from_device
+    template: F0 00 01 74 {model} 0B {effect} {channel} {cs} F7
+    fields:
+      effect: {bytes: 2, encoding: 14bit_ls_first, table: effect_ids}
+      channel: {min: 0, max: 3}
+
+  - id: scene_set
+    name: Set or query the scene
+    feature: scene
+    direction: to_device
+    template: F0 00 01 74 {model} 0C {scene} {cs} F7
+    fields:
+      scene: {query: 127, description: The document doesn't say whether scenes count from 0 or 1.}
+    reply: scene_state
+  - id: scene_state
+    name: The current scene
+    feature: scene
+    direction: from_device
+    template: F0 00 01 74 {model} 0C {scene} {cs} F7
+    fields:
+      scene: {}
+
+  - id: preset_name_query
+    name: Ask for a preset's name
+    feature: preset_name
+    direction: to_device
+    template: F0 00 01 74 {model} 0D {preset} {cs} F7
+    fields:
+      preset:
+        bytes: 2
+        encoding: 14bit_ls_first
+        query: 16383
+        description: 7F 7F asks for the current preset's name.
+    reply: preset_name
+    confidence: medium
+    note: The document gives the byte order (LS first) for the reply's preset number only; the query's is taken to be the same.
+  - id: preset_name
+    name: A preset's name
+    feature: preset_name
+    direction: from_device
+    template: F0 00 01 74 {model} 0D {preset} {name} {cs} F7
+    fields:
+      preset: {bytes: 2, encoding: 14bit_ls_first}
+      name: {bytes: 32, encoding: ascii}
+
+  - id: scene_name_query
+    name: Ask for a scene's name
+    feature: scene_name
+    direction: to_device
+    template: F0 00 01 74 {model} 0E {scene} {cs} F7
+    fields:
+      scene: {query: 127, description: 7F asks for the current scene's name.}
+    reply: scene_name
+  - id: scene_name
+    name: A scene's name
+    feature: scene_name
+    direction: from_device
+    template: F0 00 01 74 {model} 0E {scene} {name} {cs} F7
+    fields:
+      scene: {}
+      name: {bytes: 32, encoding: ascii}
+
+  - id: looper_set
+    name: Press a looper button, or query the looper
+    feature: looper
+    direction: to_device
+    template: F0 00 01 74 {model} 0F {button} {cs} F7
+    fields:
+      button:
+        values:
+          - {value: 0, name: record, role: looper_record}
+          - {value: 1, name: play, role: looper_play}
+          - {value: 2, name: undo, role: looper_undo}
+          - {value: 3, name: once, role: looper_once}
+          - {value: 4, name: reverse, role: looper_reverse}
+          - {value: 5, name: half speed, role: looper_half_speed}
+        query: 127
+    reply: looper_state
+  - id: looper_state
+    name: The looper's state
+    feature: looper
+    direction: from_device
+    template: F0 00 01 74 {model} 0F {state} {cs} F7
+    fields:
+      state:
+        encoding: bits
+        bits:
+          - {bits: '0', name: record}
+          - {bits: '1', name: play}
+          - {bits: '2', name: overdub}
+          - {bits: '3', name: once}
+          - {bits: '4', name: reverse}
+          - {bits: '5', name: half speed}
+
+  - id: tempo_tap
+    name: Tap the tempo
+    feature: tap_tempo
+    direction: to_device
+    template: F0 00 01 74 {model} 10 {cs} F7
+
+  - id: tuner_set
+    name: Turn the tuner on or off
+    feature: tuner
+    direction: to_device
+    template: F0 00 01 74 {model} 11 {state} {cs} F7
+    fields:
+      state: {values: [{value: 0, name: 'off'}, {value: 1, name: 'on'}]}
+
+  - id: status_dump_query
+    name: Ask for every block's state in the current preset
+    feature: status
+    direction: to_device
+    template: F0 00 01 74 {model} 13 {cs} F7
+    reply: status_dump
+  - id: status_dump
+    name: Every block's state
+    feature: status
+    direction: from_device
+    template: F0 00 01 74 {model} 13 {blocks} {cs} F7
+    fields:
+      blocks:
+        bytes: variable
+        encoding: packets
+        description: Three bytes per block.
+        packet:
+          effect: {bytes: 2, encoding: 14bit_ls_first, table: effect_ids}
+          state:
+            encoding: bits
+            bits:
+              - {bits: '0', name: bypassed, values: [{value: 0, name: engaged}, {value: 1, name: bypassed}]}
+              - {bits: 3-1, name: channel}
+              - {bits: 6-4, name: channels it has}
+
+  - id: tempo_set
+    name: Set or query the tempo
+    feature: tempo
+    direction: to_device
+    template: F0 00 01 74 {model} 14 {tempo} {cs} F7
+    fields:
+      tempo: {bytes: 2, encoding: 14bit_ls_first, unit: BPM, query: 16383, description: 7F 7F asks for the tempo.}
+    note: The document doesn't give the answer's format.
+
+  - id: tempo_beat
+    name: A tempo beat
+    feature: tempo
+    direction: from_device
+    template: F0 00 01 74 {model} 10 F7
+    checksum: false
+    when: On each beat of the tempo.
+    setting: Setup > MIDI/Remote > Send Realtime Sysex
+    ports: [din]
+    note: Only from the MIDI OUT jack, not over USB.
+  - id: tuner_data
+    name: A tuner reading
+    feature: tuner
+    direction: from_device
+    template: F0 00 01 74 {model} 11 {note} {string} {cents} F7
+    checksum: false
+    when: While the tuner is on.
+    setting: Setup > MIDI/Remote > Send Realtime Sysex
+    ports: [din]
+    fields:
+      note: {min: 0, max: 11, description: 'The note, 0 to 11 within the octave.'}
+      string: {min: 0, max: 5, description: 'The string, 0 being the low E.'}
+      cents: {encoding: offset_binary, offset: 63, unit: cents}
+    note: Only from the MIDI OUT jack, not over USB.
+
+tables:
+  # The blocks' ids, from the document's appendix (its C enum: the tuner is 35 and the
+  # rest count up from it).
+  effect_ids:
+    - {value: 2, name: ID_CONTROL}
+    - {value: 35, name: ID_TUNER}
+    - {value: 36, name: ID_IRCAPTURE}
+    - {value: 37, name: ID_INPUT1}
+    - {value: 38, name: ID_INPUT2}
+    - {value: 39, name: ID_INPUT3}
+    - {value: 40, name: ID_INPUT4}
+    - {value: 41, name: ID_INPUT5}
+    - {value: 42, name: ID_OUTPUT1}
+    - {value: 43, name: ID_OUTPUT2}
+    - {value: 44, name: ID_OUTPUT3}
+    - {value: 45, name: ID_OUTPUT4}
+    - {value: 46, name: ID_COMP1}
+    - {value: 47, name: ID_COMP2}
+    - {value: 48, name: ID_COMP3}
+    - {value: 49, name: ID_COMP4}
+    - {value: 50, name: ID_GRAPHEQ1}
+    - {value: 51, name: ID_GRAPHEQ2}
+    - {value: 52, name: ID_GRAPHEQ3}
+    - {value: 53, name: ID_GRAPHEQ4}
+    - {value: 54, name: ID_PARAEQ1}
+    - {value: 55, name: ID_PARAEQ2}
+    - {value: 56, name: ID_PARAEQ3}
+    - {value: 57, name: ID_PARAEQ4}
+    - {value: 58, name: ID_DISTORT1}
+    - {value: 59, name: ID_DISTORT2}
+    - {value: 60, name: ID_DISTORT3}
+    - {value: 61, name: ID_DISTORT4}
+    - {value: 62, name: ID_CAB1}
+    - {value: 63, name: ID_CAB2}
+    - {value: 64, name: ID_CAB3}
+    - {value: 65, name: ID_CAB4}
+    - {value: 66, name: ID_REVERB1}
+    - {value: 67, name: ID_REVERB2}
+    - {value: 68, name: ID_REVERB3}
+    - {value: 69, name: ID_REVERB4}
+    - {value: 70, name: ID_DELAY1}
+    - {value: 71, name: ID_DELAY2}
+    - {value: 72, name: ID_DELAY3}
+    - {value: 73, name: ID_DELAY4}
+    - {value: 74, name: ID_MULTITAP1}
+    - {value: 75, name: ID_MULTITAP2}
+    - {value: 76, name: ID_MULTITAP3}
+    - {value: 77, name: ID_MULTITAP4}
+    - {value: 78, name: ID_CHORUS1}
+    - {value: 79, name: ID_CHORUS2}
+    - {value: 80, name: ID_CHORUS3}
+    - {value: 81, name: ID_CHORUS4}
+    - {value: 82, name: ID_FLANGER1}
+    - {value: 83, name: ID_FLANGER2}
+    - {value: 84, name: ID_FLANGER3}
+    - {value: 85, name: ID_FLANGER4}
+    - {value: 86, name: ID_ROTARY1}
+    - {value: 87, name: ID_ROTARY2}
+    - {value: 88, name: ID_ROTARY3}
+    - {value: 89, name: ID_ROTARY4}
+    - {value: 90, name: ID_PHASER1}
+    - {value: 91, name: ID_PHASER2}
+    - {value: 92, name: ID_PHASER3}
+    - {value: 93, name: ID_PHASER4}
+    - {value: 94, name: ID_WAH1}
+    - {value: 95, name: ID_WAH2}
+    - {value: 96, name: ID_WAH3}
+    - {value: 97, name: ID_WAH4}
+    - {value: 98, name: ID_FORMANT1}
+    - {value: 99, name: ID_FORMANT2}
+    - {value: 100, name: ID_FORMANT3}
+    - {value: 101, name: ID_FORMANT4}
+    - {value: 102, name: ID_VOLUME1}
+    - {value: 103, name: ID_VOLUME2}
+    - {value: 104, name: ID_VOLUME3}
+    - {value: 105, name: ID_VOLUME4}
+    - {value: 106, name: ID_TREMOLO1}
+    - {value: 107, name: ID_TREMOLO2}
+    - {value: 108, name: ID_TREMOLO3}
+    - {value: 109, name: ID_TREMOLO4}
+    - {value: 110, name: ID_PITCH1}
+    - {value: 111, name: ID_PITCH2}
+    - {value: 112, name: ID_PITCH3}
+    - {value: 113, name: ID_PITCH4}
+    - {value: 114, name: ID_FILTER1}
+    - {value: 115, name: ID_FILTER2}
+    - {value: 116, name: ID_FILTER3}
+    - {value: 117, name: ID_FILTER4}
+    - {value: 118, name: ID_FUZZ1}
+    - {value: 119, name: ID_FUZZ2}
+    - {value: 120, name: ID_FUZZ3}
+    - {value: 121, name: ID_FUZZ4}
+    - {value: 122, name: ID_ENHANCER1}
+    - {value: 123, name: ID_ENHANCER2}
+    - {value: 124, name: ID_ENHANCER3}
+    - {value: 125, name: ID_ENHANCER4}
+    - {value: 126, name: ID_MIXER1}
+    - {value: 127, name: ID_MIXER2}
+    - {value: 128, name: ID_MIXER3}
+    - {value: 129, name: ID_MIXER4}
+    - {value: 130, name: ID_SYNTH1}
+    - {value: 131, name: ID_SYNTH2}
+    - {value: 132, name: ID_SYNTH3}
+    - {value: 133, name: ID_SYNTH4}
+    - {value: 134, name: ID_VOCODER1}
+    - {value: 135, name: ID_VOCODER2}
+    - {value: 136, name: ID_VOCODER3}
+    - {value: 137, name: ID_VOCODER4}
+    - {value: 138, name: ID_MEGATAP1}
+    - {value: 139, name: ID_MEGATAP2}
+    - {value: 140, name: ID_MEGATAP3}
+    - {value: 141, name: ID_MEGATAP4}
+    - {value: 142, name: ID_CROSSOVER1}
+    - {value: 143, name: ID_CROSSOVER2}
+    - {value: 144, name: ID_CROSSOVER3}
+    - {value: 145, name: ID_CROSSOVER4}
+    - {value: 146, name: ID_GATE1}
+    - {value: 147, name: ID_GATE2}
+    - {value: 148, name: ID_GATE3}
+    - {value: 149, name: ID_GATE4}
+    - {value: 150, name: ID_RINGMOD1}
+    - {value: 151, name: ID_RINGMOD2}
+    - {value: 152, name: ID_RINGMOD3}
+    - {value: 153, name: ID_RINGMOD4}
+    - {value: 154, name: ID_MULTICOMP1}
+    - {value: 155, name: ID_MULTICOMP2}
+    - {value: 156, name: ID_MULTICOMP3}
+    - {value: 157, name: ID_MULTICOMP4}
+    - {value: 158, name: ID_TENTAP1}
+    - {value: 159, name: ID_TENTAP2}
+    - {value: 160, name: ID_TENTAP3}
+    - {value: 161, name: ID_TENTAP4}
+    - {value: 162, name: ID_RESONATOR1}
+    - {value: 163, name: ID_RESONATOR2}
+    - {value: 164, name: ID_RESONATOR3}
+    - {value: 165, name: ID_RESONATOR4}
+    - {value: 166, name: ID_LOOPER1}
+    - {value: 167, name: ID_LOOPER2}
+    - {value: 168, name: ID_LOOPER3}
+    - {value: 169, name: ID_LOOPER4}
+    - {value: 170, name: ID_TONEMATCH1}
+    - {value: 171, name: ID_TONEMATCH2}
+    - {value: 172, name: ID_TONEMATCH3}
+    - {value: 173, name: ID_TONEMATCH4}
+    - {value: 174, name: ID_RTA1}
+    - {value: 175, name: ID_RTA2}
+    - {value: 176, name: ID_RTA3}
+    - {value: 177, name: ID_RTA4}
+    - {value: 178, name: ID_PLEX1}
+    - {value: 179, name: ID_PLEX2}
+    - {value: 180, name: ID_PLEX3}
+    - {value: 181, name: ID_PLEX4}
+    - {value: 182, name: ID_FBSEND1}
+    - {value: 183, name: ID_FBSEND2}
+    - {value: 184, name: ID_FBSEND3}
+    - {value: 185, name: ID_FBSEND4}
+    - {value: 186, name: ID_FBRETURN1}
+    - {value: 187, name: ID_FBRETURN2}
+    - {value: 188, name: ID_FBRETURN3}
+    - {value: 189, name: ID_FBRETURN4}
+    - {value: 190, name: ID_MIDIBLOCK}
+    - {value: 191, name: ID_MULTIPLEXER1}
+    - {value: 192, name: ID_MULTIPLEXER2}
+    - {value: 193, name: ID_MULTIPLEXER3}
+    - {value: 194, name: ID_MULTIPLEXER4}
+    - {value: 195, name: ID_IRPLAYER1}
+    - {value: 196, name: ID_IRPLAYER2}
+    - {value: 197, name: ID_IRPLAYER3}
+    - {value: 198, name: ID_IRPLAYER4}
+    - {value: 199, name: ID_FOOTCONTROLLER}
+    - {value: 200, name: ID_PRESET_FC}
+
+sources:
+  - id: doc
+    kind: official
+    title: Axe-Fx III MIDI for Third-Party Devices
+    url: https://www.fractalaudio.com/downloads/misc/Axe-Fx%20III%20MIDI%20for%203rd%20Party%20Devices.pdf
+    version: Revision 1.4
+    read: '2026-12-18'
+  - id: wiki
+    kind: community
+    title: Fractal Audio wiki, MIDI SysEx (calculating the checksum; model numbers)
+    url: https://web.archive.org/web/20260307235700/https://wiki.fractalaudio.com/wiki/index.php?title=MIDI_SysEx
+    read: '2026-12-18'
+    note: Read through the Wayback Machine (the wiki challenges robots).
+
+generated: {by: agent, reviewed: false}

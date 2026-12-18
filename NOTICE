@@ -1,0 +1,10 @@
+OpenMIDI device files: a proposal for optional, richer fields
+https://github.com/Morningstar-Engineering/openmidi (https://www.openmidi.com)
+
+Licensed under the Apache License, Version 2.0 (LICENSE), as OpenMIDI is.
+
+data/brands/line6/helixfloor.yaml, data/brands/strymon/timelinemx.yaml and data/mapping.json
+are OpenMIDI's files at commit 7f5899229718c1affda761c85d84ddb709d24beb, with fields and
+entries added and nothing of theirs removed or changed. Everything else here is new.
+Descriptions are written afresh; the facts are cited to the makers' documents in each file's
+sources.
